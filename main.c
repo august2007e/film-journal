@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include "html_generator.h"
 
@@ -15,7 +14,7 @@ int main()
     average = (plotRating + cinematographyRating +
                charactersRating + endingRating) / 4.0;
 
-    file = fopen("test.html", "w");
+    file = fopen("index.html", "w");
 
     if (file == NULL) {
         printf("Could not create HTML file.\n");
@@ -124,7 +123,7 @@ int main()
     fprintf(file, "<div class=\"recommendation-grid\">\n");
 
     fprintf(file, "<div class=\"recommendation-card\">\n");
-    htmlImage(file, "images/jaws.jpg",
+    htmlImage(file, "jaws.jpg",
               "Jaws movie poster", "recommendation-poster");
     htmlHeading(file, 3, "Jaws");
     htmlParagraph(file,
@@ -132,7 +131,7 @@ int main()
     fprintf(file, "</div>\n");
 
     fprintf(file, "<div class=\"recommendation-card\">\n");
-    htmlImage(file, "images/oppenheimer.jpg",
+    htmlImage(file, "oppenheimer.jpg",
               "Oppenheimer movie poster", "recommendation-poster");
     htmlHeading(file, 3, "Oppenheimer");
     htmlParagraph(file,
@@ -140,7 +139,7 @@ int main()
     fprintf(file, "</div>\n");
 
     fprintf(file, "<div class=\"recommendation-card\">\n");
-    htmlImage(file, "images/titanic.jpg",
+    htmlImage(file, "titanic.jpg",
               "Titanic movie poster", "recommendation-poster");
     htmlHeading(file, 3, "Titanic");
     htmlParagraph(file,
@@ -148,7 +147,7 @@ int main()
     fprintf(file, "</div>\n");
 
     fprintf(file, "<div class=\"recommendation-card\">\n");
-    htmlImage(file, "images/western.jpg",
+    htmlImage(file, "western.jpg",
               "Western movie poster", "recommendation-poster");
     htmlHeading(file, 3, "Western");
     htmlParagraph(file,
@@ -159,11 +158,18 @@ int main()
 
     htmlSectionEnd(file);
 
+    /* Footer */
+    htmlFooter(file,
+               "The Film Journal",
+               "A personal collection of stories told through cinema.",
+               "Created with HTML Generator Module.");
+
+    /* Finish the website */
     htmlEndPage(file);
 
     fclose(file);
 
-    printf("Website successfully created: test.html\n");
+    printf("Website successfully created: index.html\n");
 
     return 0;
 }
